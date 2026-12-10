@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, Search, ShieldCheck, ShoppingBag, Tag, X } from 'lucide-react';
 import { useState } from 'react';
 import { HERO_GROCERY_IMAGE } from '../data/products';
+import { FREE_DELIVERY_THRESHOLD, formatCurrency } from '../utils/storage';
 
 interface HeroProps {
   etaMinutes: number;
@@ -97,7 +98,7 @@ export function Hero({
                 </div>
                 <div className="flex items-center gap-2">
                   <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Free Delivery Over $25</span>
+                  <span>Free Delivery Over {formatCurrency(FREE_DELIVERY_THRESHOLD)}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />

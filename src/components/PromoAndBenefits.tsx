@@ -1,5 +1,6 @@
 import { ArrowRight, Clock, Leaf, RotateCcw, ShieldCheck } from 'lucide-react';
 import { GroceryCategory } from '../types/shop';
+import { FREE_DELIVERY_THRESHOLD, formatCurrency } from '../utils/storage';
 
 interface PromoAndBenefitsProps {
   onSelectCategory: (category: GroceryCategory) => void;
@@ -82,7 +83,7 @@ export function CustomerBenefits() {
     {
       icon: ShieldCheck,
       title: 'Transparent Pricing',
-      text: 'Zero hidden surge fees—clear MRP discounts and free delivery over $25.',
+      text: `Zero hidden surge fees—clear MRP discounts and free delivery over ${formatCurrency(FREE_DELIVERY_THRESHOLD)}.`,
     },
     {
       icon: RotateCcw,

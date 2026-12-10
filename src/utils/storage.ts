@@ -12,13 +12,13 @@ const LOCATION_STORAGE_KEY = 'quickkart_location_v1';
 const PROFILE_STORAGE_KEY = 'quickkart_profile_v1';
 const ORDERS_STORAGE_KEY = 'quickkart_orders_v1';
 
-export const FREE_DELIVERY_THRESHOLD = 25;
-export const STANDARD_DELIVERY_FEE = 2.99;
+export const FREE_DELIVERY_THRESHOLD = 499;
+export const STANDARD_DELIVERY_FEE = 29;
 
 export const DEFAULT_PROFILE: UserProfile = {
   name: 'Preethi R',
   email: 'preethi@example.com',
-  phone: '+1 555 234 5678',
+  phone: '+91 98450 12345',
   savedAddress: '100 Feet Road, Indiranagar',
   city: 'Bengaluru',
   postalCode: '560038',
@@ -26,10 +26,9 @@ export const DEFAULT_PROFILE: UserProfile = {
 };
 
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
+    currency: 'INR',
     maximumFractionDigits: 2,
   }).format(amount);
 }

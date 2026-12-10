@@ -142,7 +142,7 @@ export function CheckoutModal({
 
     const order: OrderConfirmation = {
       orderId: generateOrderId(),
-      createdAt: new Date().toLocaleString('en-US', {
+      createdAt: new Date().toLocaleString('en-IN', {
         month: 'short',
         day: 'numeric',
         year: 'numeric',
