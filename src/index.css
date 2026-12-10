@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-qk-yellow: #F9D949;
+  --color-qk-green: #174C32;
+  --color-qk-bg: #F7F8F3;
+  --color-qk-text: #242424;
+  --color-qk-success: #16A34A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F8F3;
+    color: #242424;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .qk-card {
+    @apply bg-white border border-[#E4E6DD] rounded-xl transition-all duration-150;
+  }
+
+  .qk-card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-md hover:border-[#D4D8CA];
+  }
+
+  .qk-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#174C32] hover:bg-[#113A26] rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174C32] focus-visible:ring-offset-2;
+  }
+
+  .qk-btn-add {
+    @apply inline-flex items-center justify-center font-bold text-xs tracking-wide uppercase text-[#16A34A] bg-white border border-[#16A34A] hover:bg-[#16A34A] hover:text-white rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A];
+  }
+
+  .qk-skeleton {
+    @apply animate-pulse bg-[#EAECE3] rounded-lg;
+  }
+
+  .qk-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .qk-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
